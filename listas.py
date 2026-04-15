@@ -33,10 +33,24 @@ while opcao != 2:
             print(x, " - ", musica)
             x += 1
         deletar_musica = int(input("numero da musica pra apagar: "))
-        lista_musicas.pop(deletar_musica - 1)          
+        lista_musicas.pop(deletar_musica - 1)    
+        
     elif opcao == 4:
-        reescreva_nome
-        print("Reescreva o nome da musica: ", reescreva_nome)
+        print("=============================")
+        x = 1
+        for musica in lista_musicas:
+            print(x, " - ", musica)
+            x += 1 
+            editar_musica = int(input("Numero da musica para editar: ")) # Salvando o nome da musica
+            musica_alterada = "" # Criando uma caixinha para armazenar o nome da musica
+            for musica in lista_musicas: #Percorrendo a lista de músicas
+                
+                #salvando o nome da musica caso o numero dela seja o numero que o usuario salvou
+                if editar_musica == x: musica_alterada = musica
+            nova_musica = str(input("insira o novo nome da música ", musica_alterada, ": "))     
+            lista_musicas.pop(musica_alterada - 1) #removo musica antiga
+            lista_musicas.append(nova_musica) # Adiciono música nova
+
         
     elif opcao == 5:
         print("Saindo...")
